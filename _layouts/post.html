@@ -4,6 +4,12 @@ layout: default
 <p class="cmd">cat {{ page.slug }}.md</p>
 <article>
   <h1>{{ page.title }}</h1>
-  <p class="meta">{{ page.date | date: "%d/%m/%Y" }}{% if page.tags.size > 0 %} · {{ page.tags | join: ", " }}{% endif %}</p>
+  {% assign words = content | number_of_words %}
+  <p class="meta">{{ page.date | date: "%d/%m/%Y" }}, đọc khoảng {{ words | divided_by: 200 | plus: 1 }} phút{% if page.tags.size > 0 %}. Chủ đề: {{ page.tags | join: ", " }}{% endif %}</p>
+  <details class="toc" open hidden><summary>Mục lục</summary><ul></ul></details>
   {{ content }}
 </article>
+<nav class="pager">
+  <span>{% if page.previous %}<a href="{{ page.previous.url | relative_url }}">Bài trước: {{ page.previous.title }}</a>{% endif %}</span>
+  <span>{% if page.next %}<a href="{{ page.next.url | relative_url }}">Bài sau: {{ page.next.title }}</a>{% endif %}</span>
+</nav>

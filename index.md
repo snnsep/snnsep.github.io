@@ -21,7 +21,8 @@ nghĩ gì và giải quyết vấn đề ra sao, kể cả những hướng đi 
 {% else %}
 <ul class="term">
 {% for post in site.posts %}
-  <li><time>{{ post.date | date: "%d/%m/%Y" }}</time> <a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+  <li><time>{{ post.date | date: "%d/%m/%Y" }}</time> <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      <br><span class="meta">{{ post.excerpt | strip_html | normalize_whitespace | truncate: 140 }}</span></li>
 {% endfor %}
 </ul>
 {% endif %}

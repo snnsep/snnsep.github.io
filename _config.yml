@@ -1,0 +1,11 @@
+title: snnsep
+description: Ghi lại hành trình học security và cách mình giải quyết vấn đề
+lang: vi
+url: https://snnsep.github.io
+timezone: Asia/Ho_Chi_Minh
+permalink: /posts/:title/
+# mọi bài trong _posts tự dùng layout "post"
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+exclude: [README.md, _templates, vendor, Gemfile, Gemfile.lock]

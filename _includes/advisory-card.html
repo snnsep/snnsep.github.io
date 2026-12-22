@@ -1,0 +1,12 @@
+{% assign a = include.a %}
+<li class="card adv sev-{{ a.severity }}">
+  <a class="stretch" href="{{ a.url }}">
+    <span class="score" aria-label="Mức {{ a.severity }}, điểm CVSS {{ a.score }}"><b>{{ a.score }}</b><small>{{ a.severity | upcase }}</small></span>
+    <span class="adv-body">
+      <span class="card-meta">{{ a.project }} · {{ a.id }}</span>
+      <span class="card-title">{{ a.title }}</span>
+      <span class="chips"><span class="chip">{{ a.cwe }}</span><span class="chip">CVSS {{ a.score }}</span></span>
+    </span>
+    <span class="arrow" aria-hidden="true">↗</span>
+  </a>
+</li>

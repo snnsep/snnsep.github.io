@@ -3,7 +3,18 @@ description: Ghi lại hành trình học security và cách mình giải quyế
 lang: vi
 url: https://snnsep.github.io
 timezone: Asia/Ho_Chi_Minh
+author: snnsep
+github_username: snnsep
 permalink: /posts/:title/
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+feed:
+  path: feed.xml
 # mọi bài trong _posts tự dùng layout "post"
 defaults:
   - scope: { path: "", type: posts }

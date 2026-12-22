@@ -1,0 +1,8 @@
+# Mỗi advisory đã công bố là một mục. severity: critical | high | medium | low
+- id: GHSA-6xxm-9rmc-23q8
+  project: FreeScout
+  title: Tắt kiểm tra chứng chỉ TLS khi gửi mail
+  cwe: CWE-295
+  severity: high
+  score: 7.4
+  url: https://github.com/freescout-help-desk/freescout/security/advisories/GHSA-6xxm-9rmc-23q8

@@ -1,15 +1,25 @@
 ---
 layout: default
 ---
-<p class="cmd">cat {{ page.slug }}.md</p>
-<article>
-  <h1>{{ page.title }}</h1>
-  {% assign words = content | number_of_words %}
-  <p class="meta">{{ page.date | date: "%d/%m/%Y" }}, đọc khoảng {{ words | divided_by: 200 | plus: 1 }} phút{% if page.tags.size > 0 %}. Chủ đề: {{ page.tags | join: ", " }}{% endif %}</p>
-  <details class="toc" open hidden><summary>Mục lục</summary><ul></ul></details>
-  {{ content }}
-</article>
-<nav class="pager">
-  <span>{% if page.previous %}<a href="{{ page.previous.url | relative_url }}">Bài trước: {{ page.previous.title }}</a>{% endif %}</span>
-  <span>{% if page.next %}<a href="{{ page.next.url | relative_url }}">Bài sau: {{ page.next.title }}</a>{% endif %}</span>
+{% assign words = content | strip_html | number_of_words %}
+<div class="post-grid">
+  <aside class="toc-side">
+    <details class="toc" hidden><summary>Mục lục</summary><ol></ol></details>
+  </aside>
+  <article class="post">
+    <header class="post-head">
+      <p class="crumb"><a href="{{ '/' | relative_url }}">~</a>/posts/<span>{{ page.slug }}.md</span></p>
+      <h1>{{ page.title }}</h1>
+      <p class="post-meta">
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d/%m/%Y" }}</time>
+        <span>·</span><span>{{ words | divided_by: 200 | plus: 1 }} phút đọc</span>
+      </p>
+      {% if page.tags.size > 0 %}<p class="tags">{% for t in page.tags %}<a class="tag" href="{{ '/tags/' | relative_url }}#{{ t | slugify }}">#{{ t }}</a>{% endfor %}</p>{% endif %}
+    </header>
+    <div class="prose">{{ content }}</div>
+  </article>
+</div>
+<nav class="pager" aria-label="Bài khác">
+  {% if page.previous %}<a class="card" href="{{ page.previous.url | relative_url }}"><small>← Bài trước</small><span>{{ page.previous.title }}</span></a>{% else %}<span></span>{% endif %}
+  {% if page.next %}<a class="card next" href="{{ page.next.url | relative_url }}"><small>Bài sau →</small><span>{{ page.next.title }}</span></a>{% endif %}
 </nav>

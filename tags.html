@@ -1,0 +1,17 @@
+---
+layout: default
+title: Chủ đề
+permalink: /tags/
+---
+<p class="crumb"><span class="ps1">$</span> ls tags/</p>
+<h1>Chủ đề</h1>
+{% if site.tags.size == 0 %}
+<p class="dim">Chưa có chủ đề nào. Chúng sẽ xuất hiện khi có bài viết đầu tiên.</p>
+{% else %}
+{% assign tags = site.tags | sort %}
+<p class="tag-cloud">{% for t in tags %}<a class="tag" href="#{{ t[0] | slugify }}">#{{ t[0] }} <small>{{ t[1].size }}</small></a>{% endfor %}</p>
+{% for t in tags %}
+<h2 class="sec" id="{{ t[0] | slugify }}"><span class="ps1">#</span> {{ t[0] }} <span class="count">{{ t[1].size }}</span></h2>
+<ul class="cards">{% for post in t[1] %}{% include post-card.html post=post %}{% endfor %}</ul>
+{% endfor %}
+{% endif %}

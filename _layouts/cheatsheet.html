@@ -3,7 +3,7 @@ layout: default
 ---
 <div class="post-grid">
   <aside class="toc-side">
-    <details class="toc" hidden><summary>Mục lục</summary><ol></ol></details>
+    <details class="toc" hidden><summary>contents</summary><ol></ol></details>
   </aside>
   <article class="post">
     <header class="post-head">
@@ -13,18 +13,18 @@ layout: default
       <p class="post-meta">
         {% for t in page.track %}<span class="trk">{{ t }}</span>{% endfor %}
         {% for p in page.phase %}<span class="cat">{{ p }}/</span>{% endfor %}
-        {% if page.updated %}<span>· cập nhật {{ page.updated | date: "%d/%m/%Y" }}</span>{% endif %}
+        {% if page.updated %}<span>· updated {{ page.updated | date: "%d/%m/%Y" }}</span>{% endif %}
       </p>
       <div class="grep">
         <label for="cheat-q" class="ps1">$ grep -i</label>
-        <input id="cheat-q" type="search" placeholder="tìm trong trang này…" autocomplete="off" spellcheck="false">
+        <input id="cheat-q" type="search" placeholder="search this page…" autocomplete="off" spellcheck="false">
         <kbd>/</kbd>
       </div>
       <p class="grep-count mono dim" id="cheat-count" aria-live="polite"></p>
     </header>
     <div class="prose" data-cheat>{{ content }}</div>
     {% if page.then %}
-    <nav class="next-steps" aria-label="Bước tiếp theo">
+    <nav class="next-steps" aria-label="Next steps">
       <h2 class="sec"><span class="ps1">$</span> cat next.txt</h2>
       <ul class="cards">
       {% for n in page.then %}{% assign u = '/cheatsheets/' | append: n | append: '/' %}{% assign c = site.cheatsheets | where: 'url', u | first %}{% if c %}{% include cheat-card.html c=c %}{% endif %}{% endfor %}

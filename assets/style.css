@@ -48,11 +48,11 @@ hr { border:0; border-top:1px dashed var(--line-strong); margin:2.5rem 0; }
 .brand .u { color:var(--accent); } .brand .d { color:var(--dim); } .brand .p { color:var(--link); margin-left:.05em; }
 .caret { display:inline-block; width:.55em; height:1.1em; margin-left:.3em; background:var(--accent); vertical-align:-.15em; animation:blink 1.1s steps(1) infinite; }
 @keyframes blink { 50% { opacity:0; } }
-nav[aria-label="Chính"] { display:flex; align-items:center; gap:.25rem; }
-nav[aria-label="Chính"] a { white-space:nowrap; font-family:var(--mono); font-size:.88rem; color:var(--dim); text-decoration:none; padding:.45rem .6rem; border-radius:8px; }
-nav[aria-label="Chính"] a:hover { color:var(--fg); background:var(--surface-2); }
-nav[aria-label="Chính"] a[aria-current="page"] { color:var(--fg); }
-nav[aria-label="Chính"] a[aria-current="page"]::before { content:"./"; color:var(--accent); }
+nav[aria-label="Main"] { display:flex; align-items:center; gap:.25rem; }
+nav[aria-label="Main"] a { white-space:nowrap; font-family:var(--mono); font-size:.88rem; color:var(--dim); text-decoration:none; padding:.45rem .6rem; border-radius:8px; }
+nav[aria-label="Main"] a:hover { color:var(--fg); background:var(--surface-2); }
+nav[aria-label="Main"] a[aria-current="page"] { color:var(--fg); }
+nav[aria-label="Main"] a[aria-current="page"]::before { content:"./"; color:var(--accent); }
 .progress { position:fixed; inset:0 0 auto; height:3px; z-index:30; pointer-events:none; }
 .progress span { display:block; height:100%; width:100%; background:var(--accent); transform-origin:0 50%; transform:scaleX(0); }
 
@@ -150,7 +150,7 @@ h2:hover .anchor, h3:hover .anchor, .anchor:focus { opacity:1; }
 .prose blockquote.note { --c:var(--link); } .prose blockquote.warn { --c:var(--high); } .prose blockquote.tip { --c:var(--accent); }
 .prose blockquote:is(.note, .warn, .tip) { border-color:var(--c); background:color-mix(in srgb, var(--c) 8%, transparent); }
 .prose blockquote:is(.note, .warn, .tip)::before { display:block; font:700 .75rem var(--mono); letter-spacing:.08em; color:var(--c); margin-bottom:.25rem; }
-.prose blockquote.note::before { content:"[i] GHI CHÚ"; } .prose blockquote.warn::before { content:"[!] LƯU Ý"; } .prose blockquote.tip::before { content:"[+] MẸO"; }
+.prose blockquote.note::before { content:"[i] NOTE"; } .prose blockquote.warn::before { content:"[!] WARNING"; } .prose blockquote.tip::before { content:"[+] TIP"; }
 .prose table { display:block; overflow-x:auto; border-collapse:collapse; margin:1.5rem 0; font-size:.95rem; }
 .prose th, .prose td { border:1px solid var(--line); padding:.5rem .75rem; text-align:left; }
 .prose th { background:var(--surface-2); font-weight:600; }
@@ -283,10 +283,10 @@ main > blockquote p { margin:0; }
   .prose h2 { font-size:1.35rem; } .prose h3 { font-size:1.18rem; }
   main.wrap { padding-top:1.5rem; }
   .brand .d, .brand .caret { display:none; }
-  nav[aria-label="Chính"] { gap:0; }
-  nav[aria-label="Chính"] a { padding:.65rem .4rem; font-size:.8rem; }
-  nav[aria-label="Chính"] a[aria-current="page"]::before { content:none; }
-  nav[aria-label="Chính"] a[aria-current="page"] { color:var(--accent); }
+  nav[aria-label="Main"] { gap:0; }
+  nav[aria-label="Main"] a { padding:.65rem .4rem; font-size:.8rem; }
+  nav[aria-label="Main"] a[aria-current="page"]::before { content:none; }
+  nav[aria-label="Main"] a[aria-current="page"] { color:var(--accent); }
   .stats dd { font-size:1.3rem; }
   .term-body { padding:1rem; }
   .adv .stretch { align-items:flex-start; }
@@ -297,7 +297,7 @@ main > blockquote p { margin:0; }
   .kv div { grid-template-columns:1fr; gap:0; }
   .pager { grid-template-columns:1fr; } .pager .next { grid-column:1; }
 }
-@media (max-width:360px) { .brand .p { display:none; } nav[aria-label="Chính"] a { padding-inline:.3rem; } }
+@media (max-width:360px) { .brand .p { display:none; } nav[aria-label="Main"] a { padding-inline:.3rem; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }

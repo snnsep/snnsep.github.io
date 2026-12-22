@@ -53,8 +53,8 @@ const built = $('#built');
 if (built) {
   const mins = Math.round((Date.now() - new Date(built.getAttribute('datetime'))) / 60000);
   if (mins >= 0) {
-    built.textContent = mins < 1 ? 'vừa xong' : mins < 60 ? `${mins} phút trước`
-      : mins < 1440 ? `${Math.round(mins / 60)} giờ trước` : `${Math.round(mins / 1440)} ngày trước`;
+    built.textContent = mins < 1 ? 'just now' : mins < 60 ? `${mins}m ago`
+      : mins < 1440 ? `${Math.round(mins / 60)}h ago` : `${Math.round(mins / 1440)}d ago`;
   }
 }
 
@@ -97,7 +97,7 @@ if (allQ) {
       c.hidden = !ok; if (ok) hits.add(c.querySelector('a').getAttribute('href'));
     });
     $$('.phase-sec').forEach(sec => { sec.hidden = !$$('.cheat-card', sec).some(c => !c.hidden); });
-    $('#all-count').textContent = term || track ? `${hits.size} trang khớp` : '';
+    $('#all-count').textContent = term || track ? `${hits.size} match${hits.size === 1 ? '' : 'es'}` : '';
   };
   allQ.addEventListener('input', run);
   $$('[data-track]').filter(b => b.tagName === 'BUTTON').forEach(b => b.addEventListener('click', () => {
@@ -152,7 +152,7 @@ if (article) {
     toc.querySelector('ol').append(li);
     const anchor = document.createElement('a');
     anchor.className = 'anchor'; anchor.href = '#' + h.id; anchor.textContent = '#';
-    anchor.setAttribute('aria-label', 'Liên kết tới mục này');
+    anchor.setAttribute('aria-label', 'Link to this section');
     h.append(anchor);
   });
   const links = new Map($$('a', toc).map(a => [decodeURIComponent(a.hash.slice(1)), a]));
@@ -186,7 +186,7 @@ if (article) {
         s.hidden = !hit; if (hit) shown++;
         $$('h2[id], h3[id]', s).forEach(h => { const a = links.get(h.id); if (a) a.parentElement.hidden = !hit; });
       });
-      count.textContent = term ? `${shown}/${secs.length} khối khớp "${q.value.trim()}"` : `${secs.length} khối`;
+      count.textContent = term ? `${shown}/${secs.length} blocks match "${q.value.trim()}"` : `${secs.length} blocks`;
     };
     q.addEventListener('input', run);
     run();
@@ -200,13 +200,13 @@ if (article) {
     const label = document.createElement('span');
     label.className = 'lang'; label.textContent = lang === 'plaintext' ? 'text' : lang;
     const btn = document.createElement('button');
-    btn.type = 'button'; btn.className = 'copy'; btn.textContent = 'chép';
+    btn.type = 'button'; btn.className = 'copy'; btn.textContent = 'copy';
     btn.addEventListener('click', async () => {
       const text = box.querySelector('pre').innerText;
-      try { await navigator.clipboard.writeText(text); btn.textContent = 'đã chép ✓'; }
-      catch (e) { btn.textContent = 'không chép được'; }
+      try { await navigator.clipboard.writeText(text); btn.textContent = 'copied ✓'; }
+      catch (e) { btn.textContent = 'copy failed'; }
       btn.classList.add('done');
-      setTimeout(() => { btn.textContent = 'chép'; btn.classList.remove('done'); }, 1800);
+      setTimeout(() => { btn.textContent = 'copy'; btn.classList.remove('done'); }, 1800);
     });
     head.append(label, btn);
     box.prepend(head);

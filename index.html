@@ -4,7 +4,7 @@ layout: default
 {% assign n_research = site.categories['research'].size | default: 0 %}
 {% assign n_writeup = site.categories['writeup'].size | default: 0 %}
 <section class="hero">
-  <div class="term" role="group" aria-label="Giới thiệu nhanh">
+  <div class="term" role="group" aria-label="Intro">
     <div class="term-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="term-title">snnsep@kali: ~</span></div>
     <div class="term-body" id="typer">
       <p class="line"><span class="ps1">snnsep@kali:~$</span> <span class="cmd">whoami</span></p>
@@ -19,7 +19,7 @@ layout: default
       <div class="res"><p class="out quote" id="fortune" data-list="{{ site.data.fortunes | jsonify | escape }}">I read error messages more carefully than my own messages.</p></div>
       <p class="line"><span class="ps1">snnsep@kali:~$</span> <span class="caret" aria-hidden="true"></span></p>
     </div>
-    <div class="tmux" aria-label="Trạng thái">
+    <div class="tmux" aria-label="Status">
       <span class="seg on">[0] zsh</span>
       <span class="seg">posts:{{ site.posts.size }}</span>
       <span class="seg">advisories:{{ site.data.advisories.size }}</span>
@@ -44,7 +44,7 @@ layout: default
     <p>Bài đầu tiên đang được viết. Theo dõi qua <a href="{{ '/feed.xml' | relative_url }}">RSS</a> hoặc <a href="https://github.com/{{ site.github_username }}">GitHub</a>.</p>
   </div>
   {% else %}
-  <div class="dirs" role="group" aria-label="Lọc theo chuyên mục">
+  <div class="dirs" role="group" aria-label="Filter by category">
     <button type="button" class="dir" data-filter="" aria-pressed="true"><span class="perm">drwxr-xr-x</span><span class="name">./</span><span class="n">{{ site.posts.size }}</span></button>
     {% if n_research > 0 %}<button type="button" class="dir" data-filter="research" aria-pressed="false"><span class="perm">drwxr-xr-x</span><span class="name">research/</span><span class="n">{{ n_research }}</span></button>{% endif %}
     {% if n_writeup > 0 %}<button type="button" class="dir" data-filter="writeup" aria-pressed="false"><span class="perm">drwxr-xr-x</span><span class="name">writeup/</span><span class="n">{{ n_writeup }}</span></button>{% endif %}

@@ -5,7 +5,7 @@ layout: default
 {% assign cat = page.categories | first %}
 <div class="post-grid">
   <aside class="toc-side">
-    <details class="toc" hidden><summary>Mục lục</summary><ol></ol></details>
+    <details class="toc" hidden><summary>contents</summary><ol></ol></details>
   </aside>
   <article class="post">
     <header class="post-head">
@@ -13,14 +13,14 @@ layout: default
       <h1>{{ page.title }}</h1>
       <p class="post-meta">
         <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d/%m/%Y" }}</time>
-        <span>·</span><span>{{ words | divided_by: 200 | plus: 1 }} phút đọc</span>
+        <span>·</span><span>{{ words | divided_by: 200 | plus: 1 }} min read</span>
       </p>
       {% if page.tags.size > 0 %}<p class="tags">{% for t in page.tags %}<a class="tag" href="{{ '/tags/' | relative_url }}#{{ t | slugify }}">#{{ t }}</a>{% endfor %}</p>{% endif %}
     </header>
     <div class="prose">{{ content }}</div>
   </article>
 </div>
-<nav class="pager" aria-label="Bài khác">
-  {% if page.previous %}<a class="card" href="{{ page.previous.url | relative_url }}"><small>← Bài trước</small><span>{{ page.previous.title }}</span></a>{% else %}<span></span>{% endif %}
-  {% if page.next %}<a class="card next" href="{{ page.next.url | relative_url }}"><small>Bài sau →</small><span>{{ page.next.title }}</span></a>{% endif %}
+<nav class="pager" aria-label="More posts">
+  {% if page.previous %}<a class="card" href="{{ page.previous.url | relative_url }}"><small>← prev</small><span>{{ page.previous.title }}</span></a>{% else %}<span></span>{% endif %}
+  {% if page.next %}<a class="card next" href="{{ page.next.url | relative_url }}"><small>next →</small><span>{{ page.next.title }}</span></a>{% endif %}
 </nav>

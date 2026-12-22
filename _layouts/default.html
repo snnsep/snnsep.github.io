@@ -15,14 +15,14 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230c0f14'/><text x='5' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%234ec98a'>&gt;_</text></svg>">
 </head>
 <body>
-  <a class="skip" href="#main">Bỏ qua tới nội dung</a>
+  <a class="skip" href="#main">skip to content</a>
   {% if page.layout == 'post' or page.layout == 'cheatsheet' %}<div class="progress" aria-hidden="true"><span></span></div>{% endif %}
   <header class="site-header">
     <div class="wrap bar{% if page.layout == 'post' or page.layout == 'cheatsheet' %} wide{% endif %}">
-      <a class="brand" href="{{ '/' | relative_url }}" aria-label="Trang chủ snnsep">
+      <a class="brand" href="{{ '/' | relative_url }}" aria-label="snnsep home">
         <span class="u">snnsep</span><span class="d">@kali</span><span class="p">:~$</span><span class="caret" aria-hidden="true"></span>
       </a>
-      <nav aria-label="Chính">
+      <nav aria-label="Main">
         <a href="{{ '/' | relative_url }}"{% if page.url == '/' or page.layout == 'post' %} aria-current="page"{% endif %}>posts</a>
         {% if site.cheatsheets.size > 0 %}<a href="{{ '/cheatsheets/' | relative_url }}"{% if page.url contains '/cheatsheets/' %} aria-current="page"{% endif %}>cheatsheets</a>{% endif %}
         <a href="{{ '/tags/' | relative_url }}"{% if page.url == '/tags/' %} aria-current="page"{% endif %}>tags</a>

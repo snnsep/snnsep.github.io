@@ -15,13 +15,13 @@ permalink: /cheatsheets/
   <kbd>/</kbd>
 </div>
 <div class="cheat-bar">
-  <div class="seg-group" role="group" aria-label="Chứng chỉ">
+  <div class="seg-group" role="group" aria-label="Track">
     <button type="button" class="dir" data-track="" aria-pressed="true"><span class="name">all</span></button>
     {% assign tracks = site.cheatsheets | map: 'track' | join: ',' | split: ',' | uniq | sort %}
     {% for t in tracks %}<button type="button" class="dir" data-track="{{ t }}" aria-pressed="false"><span class="name">{{ t }}</span></button>{% endfor %}
   </div>
-  <div class="seg-group" role="group" aria-label="Cách xem">
-    <button type="button" class="dir" data-view="phase" aria-pressed="true"><span class="name">theo giai đoạn</span></button>
+  <div class="seg-group" role="group" aria-label="View">
+    <button type="button" class="dir" data-view="phase" aria-pressed="true"><span class="name">by phase</span></button>
     <button type="button" class="dir" data-view="az" aria-pressed="false"><span class="name">a–z</span></button>
   </div>
 </div>

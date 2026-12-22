@@ -2,13 +2,14 @@
 layout: default
 ---
 {% assign words = content | strip_html | number_of_words %}
+{% assign cat = page.categories | first %}
 <div class="post-grid">
   <aside class="toc-side">
     <details class="toc" hidden><summary>Mục lục</summary><ol></ol></details>
   </aside>
   <article class="post">
     <header class="post-head">
-      <p class="crumb"><a href="{{ '/' | relative_url }}">~</a>/posts/<span>{{ page.slug }}.md</span></p>
+      <p class="crumb"><a href="{{ '/' | relative_url }}">~/posts</a>/{% if cat %}<a href="{{ '/' | relative_url }}#{{ cat }}">{{ cat }}</a>/{% endif %}<span>{{ page.slug }}.md</span></p>
       <h1>{{ page.title }}</h1>
       <p class="post-meta">
         <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d/%m/%Y" }}</time>

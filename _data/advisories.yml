@@ -1,4 +1,5 @@
 # Mỗi advisory đã công bố là một mục. severity: critical | high | medium | low
+# post: đường dẫn bài research kể lỗi này (vd. /posts/freescout-tls/). Có thì thẻ mở bài đó, chưa có thì mở advisory gốc.
 - id: GHSA-6xxm-9rmc-23q8
   project: FreeScout
   title: Tắt kiểm tra chứng chỉ TLS khi gửi mail

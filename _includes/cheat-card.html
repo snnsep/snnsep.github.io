@@ -1,0 +1,8 @@
+{% assign c = include.c %}
+<li class="card cheat-card" data-track="{{ c.track | join: ' ' }}" data-text="{{ c.title | append: ' ' | append: c.description | append: ' ' | append: c.content | strip_html | normalize_whitespace | downcase | escape }}">
+  <a class="stretch" href="{{ c.url | relative_url }}">
+    <span class="card-meta">{% for t in c.track %}<span class="trk">{{ t }}</span> {% endfor %}· {% for p in c.phase %}{{ p }}{% unless forloop.last %}, {% endunless %}{% endfor %}</span>
+    <span class="card-title">{{ c.title }}</span>
+    {% if c.description %}<span class="card-text">{{ c.description }}</span>{% endif %}
+  </a>
+</li>

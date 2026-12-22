@@ -1,0 +1,46 @@
+---
+layout: default
+title: Cheatsheets
+permalink: /cheatsheets/
+---
+<p class="crumb"><span class="ps1">$</span> ls cheatsheets/</p>
+<h1>Cheatsheets</h1>
+<p class="dim">Mỗi trang là một loại lỗi hoặc dịch vụ, gắn theo giai đoạn tấn công. Gõ <kbd>/</kbd> để tìm trong tất cả.</p>
+{% if site.cheatsheets.size == 0 %}
+<p class="dim mono">total 0</p>
+{% else %}
+<div class="grep">
+  <label for="all-q" class="ps1">$ grep -ri</label>
+  <input id="all-q" type="search" placeholder="xxe, idor, smb, kerberos…" autocomplete="off" spellcheck="false">
+  <kbd>/</kbd>
+</div>
+<div class="cheat-bar">
+  <div class="seg-group" role="group" aria-label="Chứng chỉ">
+    <button type="button" class="dir" data-track="" aria-pressed="true"><span class="name">all</span></button>
+    {% assign tracks = site.cheatsheets | map: 'track' | join: ',' | split: ',' | uniq | sort %}
+    {% for t in tracks %}<button type="button" class="dir" data-track="{{ t }}" aria-pressed="false"><span class="name">{{ t }}</span></button>{% endfor %}
+  </div>
+  <div class="seg-group" role="group" aria-label="Cách xem">
+    <button type="button" class="dir" data-view="phase" aria-pressed="true"><span class="name">theo giai đoạn</span></button>
+    <button type="button" class="dir" data-view="az" aria-pressed="false"><span class="name">a–z</span></button>
+  </div>
+</div>
+<p class="grep-count mono dim" id="all-count" aria-live="polite"></p>
+
+<div id="view-phase">
+{% for ph in site.data.phases %}
+  {% assign items = site.cheatsheets | where_exp: "c", "c.phase contains ph.key" | sort: 'title' %}
+  {% if items.size > 0 %}
+  <section class="phase-sec">
+    <h2 class="sec"><span class="ps1">$</span> ls {{ ph.label }}/ <span class="count">{{ items.size }}</span></h2>
+    <ul class="cards">{% for c in items %}{% include cheat-card.html c=c %}{% endfor %}</ul>
+  </section>
+  {% endif %}
+{% endfor %}
+</div>
+<div id="view-az" hidden>
+  {% assign all = site.cheatsheets | sort: 'title' %}
+  <h2 class="sec"><span class="ps1">$</span> ls -1 | sort <span class="count">{{ all.size }}</span></h2>
+  <ul class="cards">{% for c in all %}{% include cheat-card.html c=c %}{% endfor %}</ul>
+</div>
+{% endif %}

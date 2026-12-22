@@ -1,19 +1,30 @@
 ---
 layout: default
 ---
+{% assign n_research = site.categories['research'].size | default: 0 %}
+{% assign n_writeup = site.categories['writeup'].size | default: 0 %}
 <section class="hero">
   <div class="term" role="group" aria-label="Giới thiệu nhanh">
     <div class="term-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="term-title">snnsep@kali: ~</span></div>
-    <div class="term-body">
-      <p class="line"><span class="ps1">snnsep@kali:~$</span> whoami</p>
-      <h1>snnsep</h1>
-      <p class="lead">Hack to learn, not learn to hack.</p>
-      <p class="out">pentester · security researcher · VN</p>
-      <p class="line"><span class="ps1">snnsep@kali:~$</span> cat motto.txt</p>
-      <p class="out quote">No fabricated output. Evidence or it didn't happen.</p>
-      <p class="line"><span class="ps1">snnsep@kali:~$</span> fortune</p>
-      <p class="out quote">I read error messages more carefully than my own messages.</p>
+    <div class="term-body" id="typer">
+      <p class="line"><span class="ps1">snnsep@kali:~$</span> <span class="cmd">whoami</span></p>
+      <div class="res">
+        <h1>snnsep</h1>
+        <p class="lead">Hack to learn, not learn to hack.</p>
+        <p class="out">pentester · security researcher · VN</p>
+      </div>
+      <p class="line"><span class="ps1">snnsep@kali:~$</span> <span class="cmd">cat motto.txt</span></p>
+      <div class="res"><p class="out quote">No fabricated output. Evidence or it didn't happen.</p></div>
+      <p class="line"><span class="ps1">snnsep@kali:~$</span> <span class="cmd">fortune</span></p>
+      <div class="res"><p class="out quote" id="fortune" data-list="{{ site.data.fortunes | jsonify | escape }}">I read error messages more carefully than my own messages.</p></div>
       <p class="line"><span class="ps1">snnsep@kali:~$</span> <span class="caret" aria-hidden="true"></span></p>
+    </div>
+    <div class="tmux" aria-label="Trạng thái">
+      <span class="seg on">[0] zsh</span>
+      <span class="seg">posts:{{ site.posts.size }}</span>
+      <span class="seg">advisories:{{ site.data.advisories.size }}</span>
+      {% if site.cheatsheets.size > 0 %}<span class="seg">cheatsheets:{{ site.cheatsheets.size }}</span>{% endif %}
+      <span class="seg right">build <time id="built" datetime="{{ site.time | date_to_xmlschema }}">{{ site.time | date: "%d/%m %H:%M" }}</time></span>
     </div>
   </div>
 </section>
@@ -26,14 +37,19 @@ layout: default
 </section>
 
 <section aria-labelledby="h-posts">
-  <h2 class="sec" id="h-posts"><span class="ps1">$</span> ls posts/ <span class="count">{{ site.posts.size }}</span></h2>
+  <h2 class="sec" id="h-posts"><span class="ps1">$</span> ls -la posts/ <span class="count">{{ site.posts.size }}</span></h2>
   {% if site.posts.size == 0 %}
   <div class="empty">
     <p class="mono dim">total 0</p>
     <p>Bài đầu tiên đang được viết. Theo dõi qua <a href="{{ '/feed.xml' | relative_url }}">RSS</a> hoặc <a href="https://github.com/{{ site.github_username }}">GitHub</a>.</p>
   </div>
   {% else %}
-  <ul class="cards">
+  <div class="dirs" role="group" aria-label="Lọc theo chuyên mục">
+    <button type="button" class="dir" data-filter="" aria-pressed="true"><span class="perm">drwxr-xr-x</span><span class="name">./</span><span class="n">{{ site.posts.size }}</span></button>
+    {% if n_research > 0 %}<button type="button" class="dir" data-filter="research" aria-pressed="false"><span class="perm">drwxr-xr-x</span><span class="name">research/</span><span class="n">{{ n_research }}</span></button>{% endif %}
+    {% if n_writeup > 0 %}<button type="button" class="dir" data-filter="writeup" aria-pressed="false"><span class="perm">drwxr-xr-x</span><span class="name">writeup/</span><span class="n">{{ n_writeup }}</span></button>{% endif %}
+  </div>
+  <ul class="cards" id="post-list">
     {% for post in site.posts %}{% include post-card.html post=post %}{% endfor %}
   </ul>
   {% endif %}

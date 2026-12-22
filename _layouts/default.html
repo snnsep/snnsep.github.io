@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0b0e13">
+  <script>try{if(location.pathname==="{{ '/' | relative_url }}"&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('typed'))document.documentElement.classList.add('type-intro')}catch(e){}</script>
   {% seo %}
   {% feed_meta %}
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,22 +16,23 @@
 </head>
 <body>
   <a class="skip" href="#main">Bỏ qua tới nội dung</a>
-  {% if page.layout == 'post' %}<div class="progress" aria-hidden="true"><span></span></div>{% endif %}
+  {% if page.layout == 'post' or page.layout == 'cheatsheet' %}<div class="progress" aria-hidden="true"><span></span></div>{% endif %}
   <header class="site-header">
-    <div class="wrap bar{% if page.layout == 'post' %} wide{% endif %}">
+    <div class="wrap bar{% if page.layout == 'post' or page.layout == 'cheatsheet' %} wide{% endif %}">
       <a class="brand" href="{{ '/' | relative_url }}" aria-label="Trang chủ snnsep">
         <span class="u">snnsep</span><span class="d">@kali</span><span class="p">:~$</span><span class="caret" aria-hidden="true"></span>
       </a>
       <nav aria-label="Chính">
-        <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>bài viết</a>
-        <a href="{{ '/tags/' | relative_url }}"{% if page.url == '/tags/' %} aria-current="page"{% endif %}>chủ đề</a>
-        <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>giới thiệu</a>
+        <a href="{{ '/' | relative_url }}"{% if page.url == '/' or page.layout == 'post' %} aria-current="page"{% endif %}>posts</a>
+        {% if site.cheatsheets.size > 0 %}<a href="{{ '/cheatsheets/' | relative_url }}"{% if page.url contains '/cheatsheets/' %} aria-current="page"{% endif %}>cheatsheets</a>{% endif %}
+        <a href="{{ '/tags/' | relative_url }}"{% if page.url == '/tags/' %} aria-current="page"{% endif %}>tags</a>
+        <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>whoami</a>
       </nav>
     </div>
   </header>
-  <main id="main" class="wrap{% if page.layout == 'post' %} wide{% endif %}">{{ content }}</main>
+  <main id="main" class="wrap{% if page.layout == 'post' or page.layout == 'cheatsheet' %} wide{% endif %}">{{ content }}</main>
   <footer class="site-footer">
-    <div class="wrap foot{% if page.layout == 'post' %} wide{% endif %}">
+    <div class="wrap foot{% if page.layout == 'post' or page.layout == 'cheatsheet' %} wide{% endif %}">
       <span>© {{ site.time | date: "%Y" }} {{ site.author }} · <span class="mono">Hack to learn, not learn to hack.</span></span>
       <span class="foot-links">
         <a href="https://github.com/{{ site.github_username }}">github</a>

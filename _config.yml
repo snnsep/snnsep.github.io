@@ -15,8 +15,14 @@ plugins:
   - jekyll-seo-tag
 feed:
   path: feed.xml
-# mọi bài trong _posts tự dùng layout "post"
+collections:
+  cheatsheets:
+    output: true
+    permalink: /cheatsheets/:name/
+# bài trong _posts dùng layout "post", cheatsheet dùng layout "cheatsheet"
 defaults:
   - scope: { path: "", type: posts }
     values: { layout: post }
+  - scope: { path: "", type: cheatsheets }
+    values: { layout: cheatsheet }
 exclude: [README.md, _templates, vendor, Gemfile, Gemfile.lock]

@@ -220,6 +220,62 @@ main > blockquote p { margin:0; }
 .foot a { color:var(--dim); } .foot a:hover { color:var(--accent); }
 
 /* ---------- điện thoại ---------- */
+/* ---------- chi tiết động ---------- */
+/* hero tự gõ: ẩn trước khi JS gõ ra, tránh nháy */
+.type-intro #typer .line, .type-intro #typer .res { visibility:hidden; }
+.type-intro #typer .line.show, .type-intro #typer .res.show { visibility:visible; }
+.type-intro #typer .res.show { animation:fade-up .35s ease-out both; }
+@keyframes fade-up { from { opacity:0; transform:translateY(4px); } to { opacity:1; transform:none; } }
+#typer { cursor:default; }
+.typing #typer .line.show:not(:has(~ .line.show)) .cmd::after { content:""; display:inline-block; width:.55em; height:1.05em; margin-left:.1em; background:var(--t-green); vertical-align:-.15em; }
+
+/* thanh trạng thái kiểu tmux */
+.tmux { display:flex; flex-wrap:wrap; align-items:center; gap:0; background:#0f2a1c; border-top:1px solid #ffffff0d; font:500 .74rem/1 var(--mono); color:#9fe0bd; }
+.tmux .seg { padding:.42rem .7rem; border-right:1px solid #ffffff12; }
+.tmux .seg.on { background:var(--t-green); color:#062314; font-weight:700; }
+.tmux .seg.right { margin-left:auto; border-right:0; border-left:1px solid #ffffff12; color:#7cc39e; }
+
+/* chuyên mục kiểu ls -la */
+.dirs { display:flex; flex-wrap:wrap; gap:.5rem; margin:0 0 1rem; }
+.dir { display:inline-flex; align-items:center; gap:.6rem; padding:.45rem .75rem; min-height:2.5rem; font-size:.82rem; color:var(--fg-2);
+  background:var(--surface); border:1px solid var(--line); border-radius:9px; cursor:pointer; transition:border-color .2s, color .2s, background .2s; }
+.dir .perm { color:var(--dim); } .dir .name { color:var(--link); font-weight:700; } .dir .n { color:var(--dim); }
+.dir:hover { border-color:var(--line-strong); color:var(--fg); }
+.dir[aria-pressed="true"] { border-color:var(--accent); background:var(--accent-soft); }
+.dir[aria-pressed="true"] .name { color:var(--accent); }
+.cat { color:var(--link); }
+.chip.go { color:var(--accent); border-color:color-mix(in srgb, var(--accent) 40%, transparent); background:var(--accent-soft); }
+
+/* ánh sáng theo con trỏ */
+.card { overflow:hidden; isolation:isolate; }
+.card::after { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:0; transition:opacity .25s;
+  background:radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%); }
+.card:hover::after { opacity:1; }
+.card:hover { box-shadow:0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent), var(--shadow); }
+
+/* cheatsheet */
+.post-desc { color:var(--fg-2); margin:-.25rem 0 .75rem; font-size:1.05rem; }
+.grep { display:flex; align-items:center; gap:.6rem; margin-top:1.25rem; padding:.55rem .75rem; background:var(--t-bg); border:1px solid var(--line-strong); border-radius:10px; font-family:var(--mono); }
+.grep:focus-within { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+.grep label { white-space:nowrap; font-size:.85rem; }
+.grep input { flex:1; min-width:0; background:none; border:0; outline:0; color:var(--fg); font:inherit; font-size:.92rem; min-height:2rem; }
+.grep input::placeholder { color:var(--dim); }
+.grep kbd { color:var(--dim); }
+.grep-count { font-size:.78rem; margin:.5rem 0 0; }
+.cheat-bar { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.75rem; margin:1rem 0 0; }
+.seg-group { display:flex; flex-wrap:wrap; gap:.4rem; }
+.seg-group .dir { min-height:2.25rem; padding:.35rem .7rem; }
+.trk { display:inline-block; font:700 .68rem/1.5 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--med);
+  border:1px solid color-mix(in srgb, var(--med) 35%, transparent); border-radius:5px; padding:0 .35rem; margin-right:.15rem; }
+.post-meta .cat + .cat::before { content:""; }
+.next-steps { margin-top:3rem; }
+.phase-sec[hidden], .cheat-card[hidden] { display:none; }
+.cheat-sec { border-top:1px dashed var(--line-strong); padding-top:.25rem; }
+.cheat-sec:first-child { border-top:0; }
+.prose .cheat-sec > h2 { margin-top:1.6em; }
+.prose .cheat-sec:first-child > h2 { margin-top:0; }
+.post-head:has(.grep) { margin-bottom:1.75rem; }
+
 @media (max-width:640px) {
   body { font-size:1rem; }
   .post-head h1 { font-size:1.75rem; }
@@ -236,6 +292,8 @@ main > blockquote p { margin:0; }
   .adv .stretch { align-items:flex-start; }
   .score { width:3.6rem; height:3.6rem; } .score b { font-size:1.15rem; }
   .arrow { display:none; }
+  .tmux .seg.right { margin-left:0; border-left:0; }
+  .dir .perm { display:none; }
   .kv div { grid-template-columns:1fr; gap:0; }
   .pager { grid-template-columns:1fr; } .pager .next { grid-column:1; }
 }

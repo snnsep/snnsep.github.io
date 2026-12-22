@@ -1,8 +1,10 @@
 ---
-title: "Tên bài"
+title: "Tên dự án: lỗi gì"
+category: research
 tags: [web]
 ---
-<!-- Cách dùng: chép file này vào _posts/ với tên YYYY-MM-DD-ten-bai.md, viết như kể cho bạn bè -->
+<!-- Cách dùng: chép file này vào _posts/ với tên YYYY-MM-DD-ten-bai.md -->
+<!-- Có advisory thì thêm "post: /posts/ten-bai/" vào mục đó trong _data/advisories.yml -->
 <!-- Lỗi chưa vá/chưa công bố: KHÔNG đưa vào repo này, kể cả bản nháp -->
 <!-- Khung lưu ý: viết "> nội dung" rồi dòng ngay dưới là {: .note} hoặc {: .warn} hoặc {: .tip} -->
 <!-- Code: dùng ```php / ```bash / ```http ... để có tô màu và nhãn ngôn ngữ -->

@@ -1,0 +1,15 @@
+# Thứ tự giai đoạn trên trang /cheatsheets/. key dùng trong "phase:" của mỗi cheatsheet.
+- key: recon
+  label: recon
+- key: enum
+  label: enum
+- key: foothold
+  label: foothold
+- key: privesc
+  label: privesc
+- key: lateral
+  label: lateral / ad
+- key: pivot
+  label: pivoting
+- key: exfil
+  label: exfil

@@ -7,20 +7,17 @@ permalink: /about/
 
 # Giới thiệu
 
-Chào, mình là **snnsep**, pentester ở VN.
+snnsep, pentester ở VN. Mình chủ yếu làm web, đọc source code để tìm lỗi.
 
-Mình thích mở source code ra đọc cho tới khi thấy chỗ dữ liệu đi sai đường. Phần lớn
-thời gian là đọc log và thông báo lỗi. Thú thật là
-*mình đọc error message còn kỹ hơn đọc tin nhắn của chính mình*.
+Trên đây là lỗi mình tìm được và cách mình tìm ra nó. Lỗi chỉ được đăng sau khi đã vá.
 
-Blog này ghi lại cách mình tìm ra từng lỗi: chỗ nào đoán đúng, chỗ nào đoán sai, và
-bằng chứng cho mỗi bước. Lỗi chỉ được viết lên đây sau khi đã báo và được vá.
+> I read error messages more carefully than my own messages.
 
 <div class="kv">
-  <div><span>đang làm</span><p>Source code review, bảo mật ứng dụng web</p></div>
-  <div><span>đồ nghề</span><p>Burp Suite, sqlmap, Nmap, Kali Linux</p></div>
-  <div><span>nguyên tắc</span><p>Hack to learn, not learn to hack.</p></div>
-  <div><span>tìm mình</span><p><a href="https://github.com/snnsep">github.com/snnsep</a> · <a href="{{ '/feed.xml' | relative_url }}">RSS</a></p></div>
+  <div><span>focus</span><p>Source code review, web application security</p></div>
+  <div><span>toolkit</span><p>Burp Suite, sqlmap, Nmap, Kali Linux</p></div>
+  <div><span>motto</span><p>Hack to learn, not learn to hack.</p></div>
+  <div><span>contact</span><p><a href="https://github.com/snnsep">github.com/snnsep</a> · <a href="{{ '/feed.xml' | relative_url }}">RSS</a></p></div>
 </div>
 
 <section class="about-sec" aria-labelledby="h-adv">

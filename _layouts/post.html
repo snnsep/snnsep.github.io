@@ -1,6 +1,7 @@
 ---
 layout: default
 ---
+<p class="cmd">cat {{ page.slug }}.md</p>
 <article>
   <h1>{{ page.title }}</h1>
   <p class="meta">{{ page.date | date: "%d/%m/%Y" }}{% if page.tags.size > 0 %} · {{ page.tags | join: ", " }}{% endif %}</p>

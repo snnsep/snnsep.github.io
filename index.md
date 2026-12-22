@@ -1,23 +1,25 @@
 ---
 layout: default
 ---
+<p class="cmd">whoami</p>
+
 # snnsep
 
 Security researcher / pentester ở Việt Nam. Đây là nơi mình ghi lại mình học thế nào,
 nghĩ gì và giải quyết vấn đề ra sao, kể cả những hướng đi sai.
 
-## Advisory đã công bố
+<p class="cmd">ls advisories/</p>
 
-| Mức độ | Advisory | Lỗi |
-|---|---|---|
-| High 7.4 | [FreeScout · GHSA-6xxm-9rmc-23q8](https://github.com/freescout-help-desk/freescout/security/advisories/GHSA-6xxm-9rmc-23q8) | Tắt kiểm tra chứng chỉ TLS khi gửi mail (CWE-295) |
+<ul class="term">
+  <li><span class="sev">HIGH 7.4</span> <a href="https://github.com/freescout-help-desk/freescout/security/advisories/GHSA-6xxm-9rmc-23q8">FreeScout · GHSA-6xxm-9rmc-23q8</a><br><span class="meta">Tắt kiểm tra chứng chỉ TLS khi gửi mail (CWE-295)</span></li>
+</ul>
 
-## Bài viết
+<p class="cmd">ls posts/</p>
 
 {% if site.posts.size == 0 %}
-Bài đầu tiên đang được viết.
+<p class="meta">Bài đầu tiên đang được viết.</p>
 {% else %}
-<ul class="posts">
+<ul class="term">
 {% for post in site.posts %}
   <li><time>{{ post.date | date: "%d/%m/%Y" }}</time> <a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
 {% endfor %}

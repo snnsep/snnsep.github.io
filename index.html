@@ -7,17 +7,15 @@ layout: default
     <div class="term-body">
       <p class="line"><span class="ps1">snnsep@kali:~$</span> whoami</p>
       <h1>snnsep</h1>
-      <p class="lead">Security researcher / pentester ở Việt Nam. Đây là nơi mình ghi lại mình học thế nào, nghĩ gì và giải quyết vấn đề ra sao, <em>kể cả những hướng đi sai</em>.</p>
-      <p class="line"><span class="ps1">snnsep@kali:~$</span> cat focus.txt</p>
-      <p class="out">source code review · web application security · responsible disclosure</p>
+      <p class="lead">Hack to learn, not learn to hack.</p>
+      <p class="out">pentester · security researcher · VN</p>
+      <p class="line"><span class="ps1">snnsep@kali:~$</span> cat motto.txt</p>
+      <p class="out quote">No fabricated output. Evidence or it didn't happen.</p>
+      <p class="line"><span class="ps1">snnsep@kali:~$</span> fortune</p>
+      <p class="out quote">I read error messages more carefully than my own messages.</p>
       <p class="line"><span class="ps1">snnsep@kali:~$</span> <span class="caret" aria-hidden="true"></span></p>
     </div>
   </div>
-  <dl class="stats">
-    <div><dt>advisories</dt><dd>{{ site.data.advisories.size }}</dd></div>
-    <div><dt>bài viết</dt><dd>{{ site.posts.size }}</dd></div>
-    <div><dt>chủ đề</dt><dd>{{ site.tags.size }}</dd></div>
-  </dl>
 </section>
 
 <section aria-labelledby="h-adv">
@@ -31,7 +29,7 @@ layout: default
   <h2 class="sec" id="h-posts"><span class="ps1">$</span> ls posts/ <span class="count">{{ site.posts.size }}</span></h2>
   {% if site.posts.size == 0 %}
   <div class="empty">
-    <p class="mono"><span class="ps1">$</span> ls posts/<br><span class="dim">total 0</span></p>
+    <p class="mono dim">total 0</p>
     <p>Bài đầu tiên đang được viết. Theo dõi qua <a href="{{ '/feed.xml' | relative_url }}">RSS</a> hoặc <a href="https://github.com/{{ site.github_username }}">GitHub</a>.</p>
   </div>
   {% else %}

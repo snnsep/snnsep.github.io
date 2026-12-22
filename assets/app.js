@@ -1,11 +1,3 @@
-// nút đổi sáng/tối, ghi nhớ lựa chọn của người đọc
-const root = document.documentElement;
-document.getElementById('theme').addEventListener('click', () => {
-  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-  root.dataset.theme = dark ? 'light' : 'dark';
-  try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
-});
-
 const article = document.querySelector('.prose');
 if (article) {
   // mục lục và liên kết # tới từng mục, lấy từ tiêu đề trong bài
